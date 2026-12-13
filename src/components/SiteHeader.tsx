@@ -28,27 +28,36 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-signal focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-signal focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8">
+
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8">
         <a
           href="#top"
-          aria-label="LogAI home"
-          className="flex items-center gap-1 text-xl font-semibold tracking-tight text-fg"
+          className="group flex shrink-0 items-baseline gap-2"
         >
-          logai
-          <span className="mb-[9px] block h-1.5 w-1.5 rounded-full bg-signal" />
+          <span className="font-display text-[22px] font-bold leading-none tracking-[-0.04em] text-fg">
+            logai
+          </span>
+          <span className="sr-only"> home</span>
+          <span
+            className="font-mono text-[10px] leading-none text-signal/70 transition-colors group-hover:text-signal"
+            aria-hidden="true"
+          >
+            [ai]
+          </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors hover:text-fg"
+              className="group relative font-mono text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-fg"
             >
+              <span className="absolute -left-3 top-1/2 h-[1px] w-2 -translate-y-1/2 bg-signal opacity-0 transition-opacity group-hover:opacity-100" />
               {link.label}
             </a>
           ))}
@@ -57,38 +66,35 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={nav.cta.href}
-            className="btn btn-primary hidden px-4 py-2.5 text-sm md:inline-flex"
+            className="btn btn-secondary hidden px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] md:inline-flex"
           >
             {nav.cta.label}
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label="Toggle menu"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg transition-colors hover:border-white/20 md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-9 w-9 items-center justify-center border border-line text-fg transition-colors hover:border-white/25 md:hidden"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              aria-hidden="true"
-            >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               {open ? (
                 <path
-                  d="M4 4l10 10M14 4L4 14"
+                  d="M3 3l10 10M13 3L3 13"
                   stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
+                  strokeWidth="1.4"
+                  strokeLinecap="square"
                 />
               ) : (
                 <path
-                  d="M2 5h14M2 9h14M2 13h14"
+                  d="M2 4h12M2 8h12M2 12h8"
                   stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
+                  strokeWidth="1.4"
+                  strokeLinecap="square"
                 />
               )}
             </svg>
@@ -97,19 +103,21 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div
-          id="mobile-menu"
-          className="border-t border-line bg-ink px-5 pb-5 pt-1 md:hidden"
-        >
+        <div id="mobile-menu" className="border-t border-line bg-ink px-5 pb-5 pt-2 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
-            {nav.links.map((link) => (
+            {nav.links.map((link, index) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-3 text-base text-fg"
+                className="flex items-baseline justify-between border-b border-line py-3.5"
               >
-                {link.label}
+                <span className="font-display text-lg font-semibold tracking-tight text-fg">
+                  {link.label}
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
+                  0{index + 1}
+                </span>
               </a>
             ))}
           </nav>
@@ -119,6 +127,9 @@ export function SiteHeader() {
             className="btn btn-primary mt-4 w-full"
           >
             {nav.cta.label}
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </div>
       ) : null}

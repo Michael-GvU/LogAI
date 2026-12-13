@@ -25,7 +25,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-signal focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
@@ -33,7 +33,7 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8 md:h-[76px]">
         <a
           href="#top"
           className="group flex shrink-0 items-baseline gap-2"
@@ -43,21 +43,24 @@ export function SiteHeader() {
           </span>
           <span className="sr-only"> home</span>
           <span
-            className="font-mono text-[10px] leading-none text-signal/70 transition-colors group-hover:text-signal"
+            className="font-mono text-[10px] leading-none text-signal/75 transition-colors group-hover:text-signal"
             aria-hidden="true"
           >
             [ai]
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className="group relative font-mono text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-fg"
             >
-              <span className="absolute -left-3 top-1/2 h-[1px] w-2 -translate-y-1/2 bg-signal opacity-0 transition-opacity group-hover:opacity-100" />
+              <span
+                className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-signal transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                aria-hidden="true"
+              />
               {link.label}
             </a>
           ))}
@@ -66,7 +69,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={nav.cta.href}
-            className="btn btn-secondary hidden px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] md:inline-flex"
+            className="btn btn-primary hidden px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] md:inline-flex"
           >
             {nav.cta.label}
             <span className="arrow" aria-hidden="true">
@@ -79,7 +82,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center border border-line text-fg transition-colors hover:border-white/25 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-line text-fg transition-colors hover:border-white/25 md:hidden"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               {open ? (

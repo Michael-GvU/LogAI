@@ -1,6 +1,6 @@
 import { hero, concept } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
-import { HeroDemo } from "@/components/HeroDemo";
+import { IncidentTraceDemo } from "@/components/IncidentTraceDemo";
 
 export function Hero() {
   return (
@@ -19,8 +19,8 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="grid items-center gap-14 pb-16 pt-14 lg:grid-cols-12 lg:gap-6 lg:pb-28 lg:pt-20">
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-10 pb-14 pt-10 md:gap-12 md:pb-20 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-20">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal immediate>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span className="label text-signal">{hero.eyebrow}</span>
@@ -30,7 +30,7 @@ export function Hero() {
 
               <h1
                 id="hero-title"
-                className="mt-6 font-display text-[clamp(2.7rem,7.1vw,5.6rem)] font-bold leading-[0.94] tracking-[-0.045em] text-fg"
+                className="hero-headline mt-6 font-display font-bold leading-[0.94] tracking-[-0.045em] text-fg"
               >
                 <span className="block">{hero.titleLead}</span>
                 <span className="mt-1 block font-normal tracking-[-0.03em] text-muted">
@@ -40,11 +40,11 @@ export function Hero() {
             </Reveal>
 
             <Reveal immediate delay={90}>
-              <p className="mt-7 max-w-[36rem] text-[15.5px] leading-relaxed text-muted sm:text-base">
+              <p className="mt-6 max-w-[36rem] text-[15.5px] leading-relaxed text-muted sm:mt-7 sm:text-base">
                 {hero.description}
               </p>
 
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
                 <a href={hero.primary.href} className="btn btn-primary">
                   {hero.primary.label}
                   <span className="arrow" aria-hidden="true">
@@ -61,14 +61,14 @@ export function Hero() {
 
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
                 <span className="label">{concept.heroNote}</span>
-                <span className="label text-muted">uptime: not real</span>
+                <span className="label text-muted">Illustrative data</span>
               </div>
             </Reveal>
           </div>
 
-          <div className="min-w-0 lg:col-span-5 lg:-ml-2 lg:translate-x-6 lg:justify-self-end lg:w-[104%]">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal immediate delay={140}>
-              <HeroDemo />
+              <IncidentTraceDemo />
             </Reveal>
           </div>
         </div>

@@ -6,33 +6,50 @@ export function FinalCta() {
     <section
       id="get-started"
       aria-labelledby="get-started-title"
-      className="section-lazy scroll-mt-20 border-t border-line py-16 md:py-24 lg:py-32"
+      className="section-lazy scroll-mt-20 border-t border-line py-16 md:py-24"
     >
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <Reveal>
-          <div className="card px-6 py-12 text-center sm:px-10 md:py-16">
-            <h2
-              id="get-started-title"
-              className="mx-auto max-w-[20ch] text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-fg"
-            >
-              {finalCta.title}
-            </h2>
-            <p className="mx-auto mt-4 max-w-[38ch] text-base leading-relaxed text-muted">
-              {finalCta.description}
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href={finalCta.primary.href} className="btn btn-primary">
-                {finalCta.primary.label}
-              </a>
-              <a href={finalCta.secondary.href} className="btn btn-secondary">
-                {finalCta.secondary.label}
-              </a>
+          <div className="panel brackets p-6 sm:p-10 md:p-12">
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+              <span className="label text-signal">{finalCta.number}</span>
+              <span className="h-2 w-12 ticks ticks-signal" aria-hidden="true" />
             </div>
-            <p className="mx-auto mt-8 max-w-[52ch] text-[13.5px] leading-relaxed text-muted">
+
+            <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h2
+                  id="get-started-title"
+                  className="max-w-[18ch] font-display text-[clamp(2rem,4.8vw,3.5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-fg"
+                >
+                  {finalCta.title}
+                </h2>
+                <p className="mt-4 max-w-[42ch] text-[15px] leading-relaxed text-muted">
+                  {finalCta.description}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+                <a href={finalCta.primary.href} className="btn btn-primary">
+                  {finalCta.primary.label}
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+                <a href={finalCta.secondary.href} className="btn btn-secondary">
+                  {finalCta.secondary.label}
+                  <span className="arrow" aria-hidden="true">
+                    ↘
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <p className="mt-8 border-t border-line pt-4 text-[13.5px] leading-relaxed text-muted">
               {finalCta.note}{" "}
               <a
                 href={`mailto:${studio.email}`}
-                className="text-fg underline decoration-white/25 underline-offset-2 transition-colors hover:decoration-signal"
+                className="text-fg underline decoration-signal/45 underline-offset-4 transition-colors hover:decoration-signal"
               >
                 {studio.email}
               </a>
